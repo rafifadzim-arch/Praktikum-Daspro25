@@ -28,6 +28,12 @@ public class BioskopWithScanner25 {
                     kolom = rafif.nextInt();
                     rafif.nextLine();
 
+                    if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
+                        System.out.println("Nomor baris atau kolom tidak tersedia!");
+                    } else {
+                        penonton[baris - 1][kolom - 1] = nama;
+                    }
+
                     penonton[baris - 1][kolom - 1] = nama;
 
                     System.out.print("Input penonton lainnya? (y/n): ");
