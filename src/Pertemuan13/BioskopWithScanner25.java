@@ -5,25 +5,43 @@ import java.util.Scanner;
 public class BioskopWithScanner25 {
     public static void main(String[] args) {
         Scanner rafif = new Scanner(System.in);
-        int baris, kolom;
+        int baris, kolom, menu;
         String nama, pilihan;
         String[][] penonton = new String[4][2];
 
         while (true) {
-            System.out.print("Masukkan Nama: ");
-            nama = rafif.nextLine();
-            System.out.print("Masukkan baris: ");
-            baris = rafif.nextInt();
-            System.out.print("Masukkan kolom: ");
-            kolom = rafif.nextInt();
+            System.out.println("\n=== Menu ===");
+            System.out.println("1. Input Data Penonton");
+            System.out.println("2. Tampilkan Daftar Penonton");
+            System.out.println("3. Exit");
+            System.out.print("Pilih Menu");
+            menu = rafif.nextInt();
             rafif.nextLine();
 
-            penonton[baris - 1][kolom - 1] = nama;
+            if (menu == 1) {
+                while (true) {
+                    System.out.print("Masukkan nama: ");
+                    nama = rafif.nextLine();
+                    System.out.print("Masukkan baris: ");
+                    baris = rafif.nextInt();
+                    System.out.print("Masukkan kolom: ");
+                    kolom = rafif.nextInt();
+                    rafif.nextLine();
 
-            System.out.print("Input penonton lainnya? (y/n): ");
-            pilihan = rafif.nextLine();
+                    penonton[baris - 1][kolom - 1] = nama;
 
-            if (pilihan.equalsIgnoreCase("n")) {
+                    System.out.print("Input penonton lainnya? (y/n): ");
+                    pilihan = rafif.nextLine();
+
+                    if (pilihan.equalsIgnoreCase("n")) {
+                        break;
+                    }
+                }
+            } else if (menu == 2) {
+                for (int i = 0; i < penonton.length; i++) {
+                    System.out.println("Penonton Pada Baris Ke-" + (i + 1) + ": " + String.join(", ", penonton[i]));
+                }
+            } else if (menu == 3) {
                 break;
             }
         }
