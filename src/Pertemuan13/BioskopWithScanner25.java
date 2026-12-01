@@ -58,10 +58,16 @@ public class BioskopWithScanner25 {
                 }
             } else if (menu == 2) {
                 for (int i = 0; i < penonton.length; i++) {
-                    System.out.println("Penonton Pada Baris Ke-" + (i + 1) + ": " + String.join(", ", penonton[i]));
+                    for (int j = 0; j < penonton[i].length; j++) {
+
+                        if (penonton[i][j] == null) {
+                            System.out.print("***\t");
+                        } else {
+                            System.out.print(penonton[i][j] + "\t");
+                        }
+                    }
+                    System.out.println();
                 }
-            } else if (menu == 3) {
-                break;
             }
         }
     }
