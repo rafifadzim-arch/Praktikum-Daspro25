@@ -3,11 +3,7 @@ package Pertemuan14;
 import java.util.Scanner;
 
 public class Kafe25 {
-    public static void ubahNama(String nama) {
-        nama = "Tamu";
-        System.out.println("Di dalam fungsi: " + nama);
-    }
-
+    
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
@@ -29,8 +25,12 @@ public class Kafe25 {
         System.out.println("Silahkan Pilih Menu Yang Anda Inginkan.");
     }
 
-    public static void main(String[] args) {
-
+    public static int hitungTotalHarga25(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
+    }
+        public static void main(String[] args) {
         Scanner rafif = new Scanner(System.in);
 
         System.out.print("Masukkan nama pelanggan: ");
@@ -44,6 +44,15 @@ public class Kafe25 {
         int jamKunjung = rafif.nextInt();
 
         Menu(nama, isMember, jamKunjung);
+
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = rafif.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = rafif.nextInt();
+
+        int totalBayar = hitungTotalHarga25(pilihanMenu, banyakItem);
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+        
         rafif.close();
 
     }
