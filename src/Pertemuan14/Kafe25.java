@@ -3,9 +3,14 @@ package Pertemuan14;
 import java.util.Scanner;
 
 public class Kafe25 {
+    public static void ubahNama(String nama) {
+        nama = "Tamu";
+        System.out.println("Di dalam fungsi: " + nama);
+    }
+
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
-        
+
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
@@ -25,6 +30,7 @@ public class Kafe25 {
     }
 
     public static void main(String[] args) {
+
         Scanner rafif = new Scanner(System.in);
 
         System.out.print("Masukkan nama pelanggan: ");
