@@ -32,7 +32,25 @@ public class Kafe25 {
             return 0;
         }
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
-        return  hargaTotal;
+        return hargaTotal;
+    }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskon = 0;
+
+        if (kodePromo.equals("DISKON50")) {
+            diskon += (total * 50) / 100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskon += (total * 30) / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        if (isMember) {
+            diskon += (total * 10) / 100;
+        }
+
+        return diskon;
     }
 
     public static void main(String[] args) {
@@ -56,14 +74,23 @@ public class Kafe25 {
         int totalBayar = 0;
         for (int i = 1; i <= jumlahJenis; i++) {
             System.out.print("Masukkan nomor menu ke-" + i + ": ");
-        int pilihanMenu = rafif.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = rafif.nextInt();
+            int pilihanMenu = rafif.nextInt();
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = rafif.nextInt();
 
-        totalBayar += hitungTotalHarga25(pilihanMenu, banyakItem);
+            totalBayar += hitungTotalHarga25(pilihanMenu, banyakItem);
         }
+        rafif.nextLine(); // membersihkan sisa newline setelah nextInt()
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = rafif.nextLine();
 
-        System.out.println("Total keseluruhan pesanan Anda: Rp" + totalBayar);
+        int besarDiskon = hitungDiskon(totalBayar, kodePromo, isMember);
+        int totalHarusDibayar = totalBayar - besarDiskon;
+
+        System.out.println("Total harga: Rp" + totalBayar);
+        System.out.println("Besar diskon: Rp" + besarDiskon);
+        System.out.println("Total yang harus dibayar: Rp" + totalHarusDibayar);
+
         rafif.close();
 
     }
