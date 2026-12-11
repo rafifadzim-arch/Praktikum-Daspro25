@@ -17,12 +17,7 @@ public class Internet25 {
         }
 
         double rataRata = hitungRataRata(hasilUji, jumlahGagal);
-        String status = tentukanStatus(rataRata);
-
-        System.out.println("\n--- HASIL EVALUASI ---");
-        System.out.println("Jumlah uji gagal    : " + jumlahGagal);
-        System.out.printf("Rata-rata berhasil  : %.2f Mbps\n", rataRata);
-        System.out.println("Status koneksi      : " + status);
+        System.out.printf("Rata-Rata berhasil: %.2f Mbps\n");
 
         rafif.close();
 
@@ -41,12 +36,4 @@ public class Internet25 {
         }
         return total / jumlahBerhasil;
     }
-    public static String tentukanStatus(double rataRata) {
-        if (rataRata >= 20) {
-            return "LAYAK";
-        } else {
-            return "TIDAK LAYAK";
-        }
-    }
 }
-
