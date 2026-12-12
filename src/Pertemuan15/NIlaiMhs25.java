@@ -2,15 +2,19 @@ package Pertemuan15;
 import java.util.Scanner;
 
 public class NIlaiMhs25 {
-
-
-    public static double hitungNilaiAkhir(double kuis, double uts, double uas, double rataTugas) {
-        return (0.35 * kuis) + (0.15 * uts) + (0.30 * uas) + (0.20 * rataTugas);
+    public static String tentukanStatus(double na) {
+        if (na > 50) {
+            return "LULUS";
+        } else {
+            return "TIDAK LULUS";
+        }
     }
 
     public static void main(String[] args) {
         Scanner rafif = new Scanner(System.in);
         int jumlahMahasiswa = 0;
+        int jumlahLulus = 0;
+        int jumlahTidakLulus = 0;
         String tambah;
 
         do {
@@ -57,21 +61,31 @@ public class NIlaiMhs25 {
                     }
                 }
             }
-            rafif.nextLine(); // bersihkan newline
+            rafif.nextLine();
 
             double rataTugas = totalTugas / 5.0;
-            double na = hitungNilaiAkhir(kuis, uts, uas, rataTugas);
+            double na = (0.35 * kuis) + (0.15 * uts) + (0.30 * uas) + (0.20 * rataTugas);
+            String status = tentukanStatus(na);
 
-            System.out.println("Nama: " + nama + " | Rata-rata Tugas: " + rataTugas + " | Nilai Akhir (NA): " + na);
+            if (status.equals("LULUS")) {
+                jumlahLulus++;
+            } else {
+                jumlahTidakLulus++;
+            }
+
+            System.out.println("Nama: " + nama + " | NA: " + String.format("%.2f", na) + " | Status: " + status);
 
             System.out.print("Tambah mahasiswa? (y/t): ");
             tambah = rafif.nextLine().trim();
 
         } while (tambah.equalsIgnoreCase("y"));
 
-        System.out.println("\nTotal mahasiswa diinput: " + jumlahMahasiswa);
+        System.out.println("\n=== REKAP AKHIR ===");
+        System.out.println("Jumlah mahasiswa  : " + jumlahMahasiswa);
+        System.out.println("Jumlah lulus      : " + jumlahLulus);
+        System.out.println("Jumlah tidak lulus: " + jumlahTidakLulus);
+
         rafif.close();
     }
 }
-
-
+   
