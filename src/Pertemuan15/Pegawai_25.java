@@ -3,14 +3,12 @@ package Pertemuan15;
 import java.util.Scanner;
 
 public class Pegawai_25 {
-    public static int cariJamTerbanyak(int[] jamPegawai) {
-        int terbanyak = jamPegawai[0];
-        for (int i = 1; i < jamPegawai.length; i++) {
-            if (jamPegawai[i] > terbanyak) {
-                terbanyak = jamPegawai[i];
-            }
+    public static String tentukanStatusLembur(int totalJam) {
+        if (totalJam > 40) {
+            return "LEMBUR";
+        } else {
+            return "TIDAK LEMBUR";
         }
-        return terbanyak;
     }
 
     public static void main(String[] args) {
@@ -23,7 +21,6 @@ public class Pegawai_25 {
         String[] namaPegawai = new String[jumlahPegawai];
         int[][] jamKerja = new int[jumlahPegawai][5];
 
-        // Input data pegawai dan jam kerja 5 hari (validasi 0-12)
         for (int i = 0; i < jumlahPegawai; i++) {
             System.out.println("\n--- Data Pegawai ke-" + (i + 1) + " ---");
             System.out.print("Nama pegawai: ");
@@ -44,13 +41,16 @@ public class Pegawai_25 {
             }
             rafif.nextLine();
         }
-        System.out.println("\n=== JAM KERJA TERBANYAK PER PEGAWAI ===");
-        for (int i = 0; i < jumlahPegawai; i++) {
-            int jamTerbanyak = cariJamTerbanyak(jamKerja[i]);
-            System.out.println(namaPegawai[i] + " -> Jam terbanyak: " + jamTerbanyak + " jam");
-        }
 
-        // Rekap total jam kerja seluruh pegawai per hari & hari tertinggi
+        System.out.println("\n=== STATUS LEMBUR PER PEGAWAI ===");
+        for (int i = 0; i < jumlahPegawai; i++) {
+            int totalJamPegawai = 0;
+            for (int j = 0; j < 5; j++) {
+                totalJamPegawai += jamKerja[i][j];
+            }
+            String statusLembur = tentukanStatusLembur(totalJamPegawai);
+            System.out.println(namaPegawai[i] + " (Total: " + totalJamPegawai + " jam) -> Status: " + statusLembur);
+        }
         System.out.println("\n=== REKAP JAM KERJA PER HARI ===");
         int hariTertinggi = 1;
         int totalTertinggi = -1;
@@ -70,7 +70,7 @@ public class Pegawai_25 {
         }
 
         System.out.println("Hari dengan total jam kerja tertinggi adalah Hari " + hariTertinggi +
-                " (" + totalTertinggi + " jam).");
+                           " (" + totalTertinggi + " jam).");
 
         rafif.close();
     }
